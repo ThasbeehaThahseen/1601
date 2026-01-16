@@ -420,10 +420,6 @@ export const EditProductPage = () => {
         name: formData.itemName,
         short_description: formData.shortDescription,
         description: formData.detailedDescription,
-        category: formData.category,
-        subcategory: formData.subcategory,
-        gender: formData.gender,
-        age_group: formData.ageGroup,
         fabric: formData.fabric,
         primary_color: formData.primaryColor,
         available_colors: formData.availableColors,
@@ -432,42 +428,65 @@ export const EditProductPage = () => {
         is_new_arrival: formData.isFreshArrival
       };
 
-      const response = await axios.post(`${API}/products`, productData, {
+      await axios.put(`${API}/products/${productId}`, productData, {
         headers: { Authorization: `Bearer ${token}` }
       });
 
-      // Add images to the product
-      const productId = response.data.id;
-      for (const image of formData.images) {
-        const imageFormData = new FormData();
-        const blob = await fetch(image.url).then(r => r.blob());
-        imageFormData.append('file', blob, 'image.jpg');
-        imageFormData.append('is_primary', image.is_primary);
-
-        await axios.post(`${API}/products/${productId}/add-image`, imageFormData, {
-          headers: { 
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'multipart/form-data'
+      // Handle image updates - remove all existing images and add new ones
+      // This is a simple approach; in production you might want to be more selective
+      const existingProduct = await axios.get(`${API}/products/${productId}`);
+      
+      // Remove old images that are not in the new set
+      for (const oldImage of existingProduct.data.images || []) {
+        const stillExists = formData.images.some(img => img.url === oldImage.url);
+        if (!stillExists) {
+          const removeFormData = new FormData();
+          removeFormData.append('image_url', oldImage.url);
+          try {
+            await axios.delete(`${API}/products/${productId}/remove-image`, {
+              data: removeFormData,
+              headers: { Authorization: `Bearer ${token}` }
+            });
+          } catch (err) {
+            console.error('Error removing image:', err);
           }
-        });
+        }
+      }
+
+      // Add new images that weren't in the original set
+      for (const image of formData.images) {
+        const wasOriginal = existingProduct.data.images?.some(img => img.url === image.url);
+        if (!wasOriginal && image.base64) {
+          const imageFormData = new FormData();
+          const blob = await fetch(image.url).then(r => r.blob());
+          imageFormData.append('file', blob, 'image.jpg');
+          imageFormData.append('is_primary', image.is_primary);
+
+          await axios.post(`${API}/products/${productId}/add-image`, imageFormData, {
+            headers: { 
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'multipart/form-data'
+            }
+          });
+        }
       }
 
       toast({
         title: 'Success',
-        description: 'Product published successfully!'
+        description: 'Product updated successfully!'
       });
 
       // Navigate back to products page
-      if (section === 'kids' && ageGroup && gender) {
-        navigate(`/owner/products/${section}/${ageGroup}/${gender}`);
+      if (formData.category === 'kids' && formData.ageGroup && formData.gender) {
+        navigate(`/owner/products/${formData.category}/${formData.ageGroup}/${formData.gender}`);
       } else {
-        navigate(`/owner/products/${section}/${category}`);
+        navigate(`/owner/products/${formData.category}/${formData.subcategory}`);
       }
     } catch (error) {
-      console.error('Error publishing product:', error);
+      console.error('Error updating product:', error);
       toast({
         title: 'Error',
-        description: 'Failed to publish product',
+        description: 'Failed to update product',
         variant: 'destructive'
       });
     }
