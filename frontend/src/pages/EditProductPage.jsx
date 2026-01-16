@@ -104,8 +104,9 @@ export const EditProductPage = () => {
   useEffect(() => {
     if (isAuthenticated) {
       loadMetadata();
+      loadProduct();
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, productId]);
 
   const loadMetadata = async () => {
     try {
