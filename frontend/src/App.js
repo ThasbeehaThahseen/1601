@@ -42,6 +42,10 @@ function App() {
               <Route path="/cart" element={<CartPage />} />
               <Route path="/feedback" element={<FeedbackPage />} />
               <Route path="/get-in-touch" element={<GetInTouchPage />} />
+              <Route path="/owner/dashboard" element={<OwnerDashboardPage />} />
+              <Route path="/owner/section/:section" element={<OwnerSectionPage />} />
+              <Route path="/owner/products/:section/:category" element={<OwnerProductsPage />} />
+              <Route path="/owner/products/:section/:ageGroup/:gender" element={<OwnerProductsPage />} />
             </Routes>
             <Footer />
           </BrowserRouter>
