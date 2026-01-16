@@ -1,52 +1,50 @@
-import { useEffect } from "react";
-import "@/App.css";
+import React from "react";
+import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import { AuthProvider } from "./context/AuthContext";
+import { CartProvider } from "./context/CartContext";
+import { Toaster } from "./components/ui/toaster";
+import { HomePage } from "./pages/HomePage";
+import { CategoryPage } from "./pages/CategoryPage";
+import { KidsCategoryPage } from "./pages/KidsCategoryPage";
+import { AccessoriesPage } from "./pages/AccessoriesPage";
+import { ProductsPage } from "./pages/ProductsPage";
+import { ProductDetailPage } from "./pages/ProductDetailPage";
+import { ReviewsPage } from "./pages/ReviewsPage";
+import { AboutPage } from "./pages/AboutPage";
+import { LoginPage } from "./pages/LoginPage";
+import { CartPage } from "./pages/CartPage";
+import { FeedbackPage } from "./pages/FeedbackPage";
+import { GetInTouchPage } from "./pages/GetInTouchPage";
+import { Footer } from "./components/Footer";
 
 function App() {
   return (
     <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <AuthProvider>
+        <CartProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/category/:gender" element={<CategoryPage />} />
+              <Route path="/category/kids/:kidsGender" element={<KidsCategoryPage />} />
+              <Route path="/category/accessories" element={<AccessoriesPage />} />
+              <Route path="/accessories/:subcategory" element={<AccessoriesPage />} />
+              <Route path="/products/:gender/:subcategory" element={<ProductsPage />} />
+              <Route path="/products/:gender/:subcategory/:kidsGender" element={<ProductsPage />} />
+              <Route path="/product/:id" element={<ProductDetailPage />} />
+              <Route path="/reviews" element={<ReviewsPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/cart" element={<CartPage />} />
+              <Route path="/feedback" element={<FeedbackPage />} />
+              <Route path="/get-in-touch" element={<GetInTouchPage />} />
+            </Routes>
+            <Footer />
+          </BrowserRouter>
+          <Toaster />
+        </CartProvider>
+      </AuthProvider>
     </div>
   );
 }
