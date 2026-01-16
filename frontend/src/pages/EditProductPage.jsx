@@ -129,6 +129,48 @@ export const EditProductPage = () => {
     }
   };
 
+  const loadProduct = async () => {
+    try {
+      setLoadingProduct(true);
+      const response = await axios.get(`${API}/products/${productId}`);
+      const product = response.data;
+
+      setFormData({
+        images: product.images || [],
+        fabric: product.fabric || '',
+        customFabric: '',
+        primaryColor: product.primary_color || '',
+        hasOtherColors: (product.available_colors || []).length > 0,
+        availableColors: product.available_colors || [],
+        sizes: product.sizes || [],
+        itemName: product.name || '',
+        shortDescription: product.short_description || '',
+        detailedDescription: product.description || '',
+        price: product.price || 0,
+        isFreshArrival: product.is_new_arrival || false,
+        category: product.category || '',
+        subcategory: product.subcategory || '',
+        gender: product.gender || '',
+        ageGroup: product.age_group || ''
+      });
+
+      toast({
+        title: 'Product Loaded',
+        description: 'Product data loaded successfully'
+      });
+    } catch (error) {
+      console.error('Error loading product:', error);
+      toast({
+        title: 'Error',
+        description: 'Failed to load product data',
+        variant: 'destructive'
+      });
+      navigate('/owner/dashboard');
+    } finally {
+      setLoadingProduct(false);
+    }
+  };
+
   const handleImageUpload = async (e) => {
     const files = Array.from(e.target.files);
     if (formData.images.length + files.length > 10) {
