@@ -517,6 +517,50 @@ async def cart_enquiry(enquiry: CartEnquiry):
 
 # ==================== METADATA ROUTES ====================
 
+@api_router.post("/generate-description")
+async def generate_description(
+    item_name: str = Form(...),
+    short_description: str = Form(...),
+    category: str = Form(...),
+    subcategory: str = Form(...),
+    fabric: str = Form(...),
+    username: str = Depends(verify_token)
+):
+    """Generate detailed product description using AI"""
+    try:
+        chat = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=f"desc-generation-{uuid.uuid4()}",
+            system_message="You are a professional fashion copywriter. Generate detailed, engaging product descriptions for clothing items."
+        ).with_model("openai", "gpt-5.2")
+        
+        prompt = f"""Create a detailed product description for an e-commerce clothing store.
+
+Item Name: {item_name}
+Short Description: {short_description}
+Category: {category}
+Subcategory: {subcategory}
+Fabric: {fabric}
+
+Generate a compelling 2-3 paragraph description that:
+- Highlights the key features and quality
+- Describes the fabric characteristics
+- Mentions suitable occasions
+- Appeals to potential buyers
+- Maintains a professional yet warm tone
+
+Keep it concise and engaging."""
+        
+        message = UserMessage(text=prompt)
+        response = await chat.send_message(message)
+        
+        return {"detailed_description": response.strip()}
+    except Exception as e:
+        logging.error(f"Description generation error: {str(e)}")
+        # Fallback to template-based description
+        description = f"{item_name} - {short_description}. This exquisite {subcategory} from our {category} collection is crafted from premium {fabric} fabric. Perfect for any occasion, this piece combines comfort with style. Available in multiple colors and sizes."
+        return {"detailed_description": description}
+
 @api_router.get("/metadata/colors")
 async def get_colors():
     """Get available colors"""
