@@ -19,6 +19,7 @@ import { GetInTouchPage } from "./pages/GetInTouchPage";
 import { OwnerDashboardPage } from "./pages/OwnerDashboardPage";
 import { OwnerSectionPage } from "./pages/OwnerSectionPage";
 import { OwnerProductsPage } from "./pages/OwnerProductsPage";
+import { AddProductPage } from "./pages/AddProductPage";
 import { Footer } from "./components/Footer";
 
 function App() {
