@@ -60,9 +60,9 @@ const SUBCATEGORY_MAP = {
 
 const KIDS_SUBCATEGORIES = ['Traditional', 'Casual', 'Party', 'Ethnic', 'Western'];
 
-export const AddProductPage = () => {
+export const EditProductPage = () => {
   const navigate = useNavigate();
-  const { section, category, ageGroup, gender } = useParams();
+  const { productId } = useParams();
   const { isAuthenticated, loading, token } = useAuth();
   const { toast } = useToast();
 
