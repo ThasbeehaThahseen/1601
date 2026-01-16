@@ -47,6 +47,8 @@ function App() {
               <Route path="/owner/section/:section" element={<OwnerSectionPage />} />
               <Route path="/owner/products/:section/:category" element={<OwnerProductsPage />} />
               <Route path="/owner/products/:section/:ageGroup/:gender" element={<OwnerProductsPage />} />
+              <Route path="/owner/add-product/:section/:category" element={<AddProductPage />} />
+              <Route path="/owner/add-product/:section/:ageGroup/:gender" element={<AddProductPage />} />
             </Routes>
             <Footer />
           </BrowserRouter>
