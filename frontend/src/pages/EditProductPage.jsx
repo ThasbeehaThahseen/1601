@@ -19,7 +19,7 @@ import { ArrowLeft, Upload, X, Check, Edit2 } from 'lucide-react';
 import axios from 'axios';
 import { useToast } from '../hooks/use-toast';
 import { SketchPicker } from 'react-color';
-import './AddProductPage.css';
+import './EditProductPage.css';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
