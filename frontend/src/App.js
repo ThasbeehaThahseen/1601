@@ -20,6 +20,7 @@ import { OwnerDashboardPage } from "./pages/OwnerDashboardPage";
 import { OwnerSectionPage } from "./pages/OwnerSectionPage";
 import { OwnerProductsPage } from "./pages/OwnerProductsPage";
 import { AddProductPage } from "./pages/AddProductPage";
+import { EditProductPage } from "./pages/EditProductPage";
 import { Footer } from "./components/Footer";
 
 function App() {
