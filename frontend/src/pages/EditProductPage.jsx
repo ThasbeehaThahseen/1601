@@ -67,6 +67,7 @@ export const EditProductPage = () => {
   const { toast } = useToast();
 
   const [currentStep, setCurrentStep] = useState(0);
+  const [loadingProduct, setLoadingProduct] = useState(true);
   const [formData, setFormData] = useState({
     images: [],
     fabric: '',
@@ -80,10 +81,10 @@ export const EditProductPage = () => {
     detailedDescription: '',
     price: 0,
     isFreshArrival: false,
-    category: section,
-    subcategory: category || '',
-    gender: gender || '',
-    ageGroup: ageGroup || ''
+    category: '',
+    subcategory: '',
+    gender: '',
+    ageGroup: ''
   });
 
   const [fabrics, setFabrics] = useState([]);
