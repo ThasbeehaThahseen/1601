@@ -492,7 +492,7 @@ export const EditProductPage = () => {
     }
   };
 
-  if (loading) {
+  if (loading || loadingProduct) {
     return <div className="loading-screen">Loading...</div>;
   }
 
