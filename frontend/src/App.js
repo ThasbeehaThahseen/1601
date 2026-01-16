@@ -16,6 +16,9 @@ import { LoginPage } from "./pages/LoginPage";
 import { CartPage } from "./pages/CartPage";
 import { FeedbackPage } from "./pages/FeedbackPage";
 import { GetInTouchPage } from "./pages/GetInTouchPage";
+import { OwnerDashboardPage } from "./pages/OwnerDashboardPage";
+import { OwnerSectionPage } from "./pages/OwnerSectionPage";
+import { OwnerProductsPage } from "./pages/OwnerProductsPage";
 import { Footer } from "./components/Footer";
 
 function App() {
