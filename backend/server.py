@@ -536,6 +536,37 @@ async def get_sizes():
         "kids": SIZE_OPTIONS_KIDS
     }
 
+@api_router.get("/metadata/age-groups")
+async def get_age_groups():
+    """Get kids age groups"""
+    return {"age_groups": AGE_GROUPS}
+
+@api_router.post("/metadata/fabrics")
+async def add_custom_fabric(fabric_name: str = Form(...), username: str = Depends(verify_token)):
+    """Add a custom fabric to the list"""
+    # Check if fabric already exists (case-insensitive)
+    existing_fabrics = await db.custom_fabrics.find_one({"name_lower": fabric_name.lower()})
+    if existing_fabrics:
+        raise HTTPException(status_code=400, detail="Fabric already exists")
+    
+    fabric_doc = {
+        "id": str(uuid.uuid4()),
+        "name": fabric_name,
+        "name_lower": fabric_name.lower(),
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.custom_fabrics.insert_one(fabric_doc)
+    
+    return {"message": "Fabric added successfully", "fabric": fabric_name}
+
+@api_router.get("/metadata/all-fabrics")
+async def get_all_fabrics():
+    """Get all fabrics including custom ones"""
+    custom_fabrics = await db.custom_fabrics.find({}, {"_id": 0, "name": 1}).to_list(1000)
+    custom_fabric_names = [f["name"] for f in custom_fabrics]
+    all_fabrics = FABRIC_OPTIONS + custom_fabric_names
+    return {"fabrics": sorted(list(set(all_fabrics)))}
+
 # ==================== ROOT ROUTE ====================
 
 @api_router.get("/")
