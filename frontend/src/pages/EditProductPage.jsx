@@ -508,7 +508,7 @@ export const EditProductPage = () => {
           Back
         </Button>
         <div className="header-content">
-          <h1>Add New Product</h1>
+          <h1>Edit Product</h1>
           <p>Step {currentStep + 1} of {STEPS.length}: {STEPS[currentStep]}</p>
         </div>
       </header>
