@@ -1017,7 +1017,7 @@ export const EditProductPage = () => {
                   size="lg"
                   data-testid="publish-btn"
                 >
-                  Publish Product
+                  Update Product
                 </Button>
               </div>
             )}
